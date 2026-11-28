@@ -37,12 +37,21 @@ jobs:
           unzip -q target/decompiled.jar -d target/decompiled
           test -f target/decompiled/com/rogermiranda1000/portalgun/PortalGun.java
           mkdir -p src/main/java
-          cp -R target/decompiled/com src/main/java/
+          cp -R target/decompiled/com/rogermiranda1000 src/main/java/com/
           test "$(find src/main/java -name '*.java' | wc -l)" -gt 0
           echo "Decompiled Java sources: $(find src/main/java -name '*.java' | wc -l)"
 
       - name: Compile against Paper 1.21.11 API
-        run: mvn -B -DskipTests clean package
+        run: mvn -B -DskipTests package
+
+      - name: Restore bundled libraries and assemble final plugin
+        run: |
+          mkdir -p target/merged
+          (cd target/merged && jar --extract --file ../portalgun-original.jar)
+          cp -R target/classes/. target/merged/
+          jar --create --file target/PortalGun.jar -C target/merged .
+          test -f target/PortalGun.jar
+          jar --list --file target/PortalGun.jar | grep -q "com/rogermiranda1000/portalgun/PortalGun.class"
 
       - name: Upload rebuilt plugin
         uses: actions/upload-artifact@v4
