@@ -23,6 +23,13 @@
   </repositories>
   <dependencies>
     <dependency>
+      <groupId>local.original</groupId>
+      <artifactId>portalgun-original</artifactId>
+      <version>1.0</version>
+      <scope>system</scope>
+      <systemPath>${project.build.directory}/portalgun-original.jar</systemPath>
+    </dependency>
+    <dependency>
       <groupId>io.papermc.paper</groupId>
       <artifactId>paper-api</artifactId>
       <version>1.21.11-R0.1-SNAPSHOT</version>
