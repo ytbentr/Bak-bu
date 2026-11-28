@@ -35,6 +35,10 @@ jobs:
           jar --create --file target/portalgun-original.jar -C sikc .
           java -jar cfr.jar target/portalgun-original.jar --outputdir target/decompiled --silent true
           test -f target/decompiled/com/rogermiranda1000/portalgun/PortalGun.java
+          mkdir -p src/main/java
+          cp -R target/decompiled/com src/main/java/
+          test "$(find src/main/java -name '*.java' | wc -l)" -gt 0
+          echo "Decompiled Java sources: $(find src/main/java -name '*.java' | wc -l)"
 
       - name: Compile against Paper 1.21.11 API
         run: mvn -B -DskipTests clean package
