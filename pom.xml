@@ -42,7 +42,6 @@
         <version>3.13.0</version>
         <configuration>
           <release>21</release>
-          <includes><include>com/rogermiranda1000/**/*.java</include></includes>
         </configuration>
       </plugin>
       <plugin>
