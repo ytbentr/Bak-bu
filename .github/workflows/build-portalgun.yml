@@ -37,7 +37,10 @@ jobs:
           unzip -q target/decompiled.jar -d target/decompiled
           test -f target/decompiled/com/rogermiranda1000/portalgun/PortalGun.java
           mkdir -p src/main/java
-          cp -R target/decompiled/com/rogermiranda1000 src/main/java/com/
+          PG_DIR="$(dirname "$(find target/decompiled -type f -name PortalGun.java | head -n 1)")"
+          test -n "$PG_DIR"
+          mkdir -p src/main/java/com/rogermiranda1000/portalgun
+          cp -R "$PG_DIR"/. src/main/java/com/rogermiranda1000/portalgun/
           test "$(find src/main/java -name '*.java' | wc -l)" -gt 0
           echo "Decompiled Java sources: $(find src/main/java -name '*.java' | wc -l)"
 
