@@ -31,7 +31,6 @@
   </dependencies>
   <build>
     <finalName>PortalGun</finalName>
-    <sourceDirectory>${project.build.directory}/decompiled</sourceDirectory>
     <resources>
       <resource><directory>sikc</directory><includes><include>plugin.yml</include></includes></resource>
     </resources>
