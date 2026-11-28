@@ -25,15 +25,16 @@ jobs:
           java-version: "21"
           cache: maven
 
-      - name: Download CFR decompiler
+      - name: Download Vineflower decompiler
         run: |
-          curl -fL https://repo1.maven.org/maven2/org/benf/cfr/0.152/cfr-0.152.jar -o cfr.jar
+          curl -fL https://repo1.maven.org/maven2/org/vineflower/vineflower/1.11.1/vineflower-1.11.1.jar -o vineflower.jar
 
       - name: Decompile PortalGun bytecode
         run: |
           mkdir -p target/decompiled
           jar --create --file target/portalgun-original.jar -C sikc .
-          java -jar cfr.jar target/portalgun-original.jar --outputdir target/decompiled --silent true
+          java -jar vineflower.jar target/portalgun-original.jar target/decompiled.jar
+          unzip -q target/decompiled.jar -d target/decompiled
           test -f target/decompiled/com/rogermiranda1000/portalgun/PortalGun.java
           mkdir -p src/main/java
           cp -R target/decompiled/com src/main/java/
