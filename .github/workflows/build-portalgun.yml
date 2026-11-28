@@ -43,6 +43,7 @@ jobs:
           cp -R "$PG_DIR"/. src/main/java/com/rogermiranda1000/portalgun/
           test "$(find src/main/java -name '*.java' | wc -l)" -gt 0
           echo "Decompiled Java sources: $(find src/main/java -name '*.java' | wc -l)"
+          sed -n '1,110p' src/main/java/com/rogermiranda1000/portalgun/blocks/ThermalReceivers.java
 
       - name: Compile against Paper 1.21.11 API
         run: mvn -B -DskipTests package
