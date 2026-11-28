@@ -1,11 +1,11 @@
-name: Build PortalGun JAR
+name: Build PortalGun for Paper 1.21.11
 
 on:
   push:
-    branches:
-      - main
+    branches: [main]
     paths:
       - "sikc/**"
+      - "pom.xml"
       - ".github/workflows/build-portalgun.yml"
   workflow_dispatch:
 
@@ -13,32 +13,36 @@ permissions:
   contents: read
 
 jobs:
-  package:
+  build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
       - name: Set up Java 21
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: "21"
+          cache: maven
 
-      - name: Check plugin files
+      - name: Download CFR decompiler
         run: |
-          test -f sikc/plugin.yml
-          test -f sikc/com/rogermiranda1000/portalgun/PortalGun.class
+          curl -fL https://repo1.maven.org/maven2/org/benf/cfr/0.152/cfr-0.152.jar -o cfr.jar
 
-      - name: Package existing plugin classes
+      - name: Decompile PortalGun bytecode
         run: |
-          mkdir -p build
-          jar --create --file build/PortalGun.jar -C sikc .
+          mkdir -p target/decompiled
+          jar --create --file target/portalgun-original.jar -C sikc .
+          java -jar cfr.jar target/portalgun-original.jar --outputdir target/decompiled --silent true
+          test -f target/decompiled/com/rogermiranda1000/portalgun/PortalGun.java
 
-      - name: Upload PortalGun JAR
+      - name: Compile against Paper 1.21.11 API
+        run: mvn -B -DskipTests clean package
+
+      - name: Upload rebuilt plugin
         uses: actions/upload-artifact@v4
         with:
-          name: PortalGun-JAR
-          path: build/PortalGun.jar
+          name: PortalGun-Paper-1.21.11
+          path: target/PortalGun.jar
           if-no-files-found: error
           retention-days: 14
