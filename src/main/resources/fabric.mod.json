@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "blackmenu",
+  "version": "${version}",
+  "name": "BlackMenu",
+  "description": "Makes the Minecraft title-screen background completely black.",
+  "authors": ["ytbentr"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["dev.ytbentr.blackmenu.BlackMenuClient"]
+  },
+  "mixins": [
+    "blackmenu.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.18.1",
+    "minecraft": "1.21.11",
+    "java": ">=21"
+  }
+}
